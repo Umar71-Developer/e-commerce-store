@@ -1,6 +1,7 @@
 
 const express = require("express");
 const dotenv = require("dotenv");
+const cors = require("cors");
 const connectDB = require("./config/db");
 
 // Load environment variables
@@ -11,6 +12,15 @@ const app = express();
 
 // Middleware
 app.use(express.json());
+// Enable CORS
+app.use(cors());
+
+// Authentication routes
+app.use("/api/auth", require("./routes/authRoutes"));
+// Product routes
+app.use("/api/products", require("./routes/productRoutes"));
+
+app.use("/api/orders", require("./routes/orderRoutes"));
 
 // Connect to MongoDB and start server
 const startServer = async () => {
