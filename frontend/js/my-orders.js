@@ -56,18 +56,49 @@ async function loadMyOrders() {
 
             const productList = document.createElement("ul");
 
-            order.products.forEach(item => {
-                const productItem = document.createElement("li");
+            
+order.products.forEach(item => {
+    const productItem = document.createElement("li");
+    productItem.className = "order-product-item";
 
-                const productName = item.productId
-                    ? item.productId.name
-                    : "Product unavailable";
+    // Create product image
+    const productImage = document.createElement("img");
 
-                productItem.textContent =
-                    `${productName} - Quantity: ${item.quantity} - Price: ${item.price}`;
+    productImage.src = item.productId?.image || "";
+    productImage.alt = item.productId?.name || "Product";
 
-                productList.appendChild(productItem);
-            });
+    productImage.onerror = function () {
+        this.style.display = "none";
+    };
+
+    // Create product information
+    const productInfo = document.createElement("div");
+
+    const productName = document.createElement("h4");
+    productName.textContent = item.productId
+        ? item.productId.name
+        : "Product unavailable";
+
+    const quantity = document.createElement("p");
+    quantity.textContent = `Quantity: ${item.quantity}`;
+
+    const price = document.createElement("p");
+    price.textContent = `Price: ${item.price}`;
+
+    productInfo.append(
+        productName,
+        quantity,
+        price
+    );
+
+    productItem.append(
+        productImage,
+        productInfo
+    );
+
+    productList.appendChild(productItem);
+});
+
 
             orderElement.append(
                 heading,
