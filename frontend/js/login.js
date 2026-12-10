@@ -47,10 +47,14 @@ loginForm.addEventListener("submit", async function (event) {
         loginMessage.textContent = "Login successful!";
         loginMessage.style.color = "green";
 
-        // Redirect to home page
-        setTimeout(() => {
-            window.location.href = "index.html";
-        }, 1000);
+        // Redirect based on user role
+setTimeout(() => {
+    if (data.user.role === "admin") {
+        window.location.href = "admin.html";
+    } else {
+        window.location.href = "index.html";
+    }
+}, 1000);
 
     } catch (error) {
         loginMessage.textContent = error.message;

@@ -18,6 +18,12 @@ const userSchema = new mongoose.Schema({
     password: {
         type: String,
         required: true
+    },
+     // User role
+    role: {
+        type: String,
+        enum: ["customer", "admin"],
+        default: "customer"
     }
 }, {
     timestamps: true
