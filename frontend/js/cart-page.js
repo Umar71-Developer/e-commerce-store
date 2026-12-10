@@ -62,14 +62,76 @@ function removeProduct(productId) {
 }
 
 // Checkout placeholder
-function checkout() {
-    if (cart.length === 0) {
-        alert("Your cart is empty!");
+
+async function checkout() {
+    // Check whether user is logged in
+    const token = localStorage.getItem("token");
+
+    if (!token) {
+        alert("Please log in before placing an order.");
+        window.location.href = "login.html";
         return;
     }
 
-    alert("Checkout functionality will be added soon!");
+    // Check whether cart is empty
+    if (cart.length === 0) {
+        alert("Your shopping cart is empty!");
+        return;
+    }
+
+    // Ask for delivery address
+    const address = prompt("Enter your delivery address:");
+
+    if (!address || !address.trim()) {
+        alert("Please enter a valid delivery address.");
+        return;
+    }
+
+    // Prepare order data
+    const orderData = {
+        products: cart.map(item => ({
+            productId: item._id,
+            quantity: item.quantity
+        })),
+        address: address.trim()
+    };
+
+    try {
+        const response = await fetch(
+            "http://localhost:5000/api/orders",
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": `Bearer ${token}`
+                },
+                body: JSON.stringify(orderData)
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.message || "Order placement failed.");
+        }
+
+        // Clear cart after successful order
+        cart = [];
+        saveCart();
+
+        alert(
+            "Order placed successfully! Total: " +
+            data.totalAmount
+        );
+
+        // Refresh cart display
+        displayCart();
+
+    } catch (error) {
+        alert(error.message);
+    }
 }
+
 
 // Display cart when page loads
 displayCart();
