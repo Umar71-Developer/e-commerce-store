@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Add New Product | Admin</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+    <header class="admin-header">
+        <h1>Add New Product</h1>
+
+        <a href="admin.html" class="admin-back-link">
+            Back to Dashboard
+        </a>
+    </header>
+
+    <main class="add-product-container">
+
+        <section class="add-product-card">
+
+            <h2>Product Information</h2>
+
+            <p>Enter the details of your new product below.</p>
+
+            <form id="add-product-form">
+
+                <!-- Product Name -->
+                <div class="form-group">
+                    <label for="name">Product Name</label>
+                    <input
+                        type="text"
+                        id="name"
+                        placeholder="Enter product name"
+                        required
+                    >
+                </div>
+
+                <!-- Description -->
+                <div class="form-group">
+                    <label for="description">Description</label>
+                    <textarea
+                        id="description"
+                        rows="4"
+                        placeholder="Enter product description"
+                        required
+                    ></textarea>
+                </div>
+
+                <!-- Price -->
+                <div class="form-group">
+                    <label for="price">Price</label>
+                    <input
+                        type="number"
+                        id="price"
+                        min="0.01"
+                        step="0.01"
+                        placeholder="Enter product price"
+                        required
+                    >
+                </div>
+
+                <!-- Image URL -->
+                <div class="form-group">
+                    <label for="image">Product Image URL</label>
+                    <input
+                        type="url"
+                        id="image"
+                        placeholder="https://example.com/image.jpg"
+                        required
+                    >
+                </div>
+
+                <!-- Category -->
+                <div class="form-group">
+                    <label for="category">Category</label>
+                    <input
+                        type="text"
+                        id="category"
+                        placeholder="e.g. Electronics"
+                        required
+                    >
+                </div>
+
+                <!-- Stock -->
+                <div class="form-group">
+                    <label for="stock">Stock Quantity</label>
+                    <input
+                        type="number"
+                        id="stock"
+                        min="0"
+                        step="1"
+                        value="0"
+                        required
+                    >
+                </div>
+
+                <!-- Message -->
+                <p id="product-message" role="status"></p>
+
+                <!-- Submit Button -->
+                <button type="submit" id="add-product-btn">
+                    Add Product
+                </button>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <script src="js/add-product.js"></script>
+
+</body>
+</html>

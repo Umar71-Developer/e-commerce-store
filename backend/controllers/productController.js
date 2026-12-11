@@ -88,8 +88,40 @@ const addProduct = async (req, res) => {
     }
 };
 
+
+// Delete a product
+const deleteProduct = async (req, res) => {
+    try {
+        const product = await Product.findById(req.params.id);
+
+        // Check whether product exists
+        if (!product) {
+            return res.status(404).json({
+                message: "Product not found."
+            });
+        }
+
+        // Delete product from MongoDB
+        await Product.findByIdAndDelete(req.params.id);
+
+        res.status(200).json({
+            message: "Product deleted successfully!"
+        });
+
+    } catch (error) {
+        console.error("Delete Product Error:", error.message);
+
+        res.status(400).json({
+            message: "Invalid product ID or failed to delete product."
+        });
+    }
+};
+
+
+
 module.exports = {
     getProducts,
     getProductById,
-    addProduct
+    addProduct,
+    deleteProduct
 };

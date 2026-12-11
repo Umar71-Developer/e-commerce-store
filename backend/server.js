@@ -22,6 +22,9 @@ app.use("/api/products", require("./routes/productRoutes"));
 
 app.use("/api/orders", require("./routes/orderRoutes"));
 
+// Admin routes
+app.use("/api/admin", require("./routes/adminRoutes"));
+
 // Connect to MongoDB and start server
 const startServer = async () => {
     await connectDB();

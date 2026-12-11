@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Manage Products | Admin</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+    <header class="admin-header">
+        <h1>Manage Products</h1>
+
+        <a href="admin.html" class="admin-back-link">
+            Back to Dashboard
+        </a>
+    </header>
+
+    <main class="manage-products-container">
+
+        <div class="manage-products-heading">
+            <h2>All Products</h2>
+
+            <a href="add-product.html" class="add-product-link">
+                + Add New Product
+            </a>
+        </div>
+
+        <p id="products-message"></p>
+
+        <div class="products-table-wrapper">
+
+            <table class="products-table">
+
+                <thead>
+                    <tr>
+                        <th>Image</th>
+                        <th>Name</th>
+                        <th>Price</th>
+                        <th>Category</th>
+                        <th>Stock</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="products-table-body">
+                    <!-- Products will load here -->
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </main>
+
+    <script src="js/manage-products.js"></script>
+
+</body>
+</html>

@@ -10,7 +10,8 @@ const {
 const {
     getProducts,
     getProductById,
-    addProduct
+    addProduct,
+    deleteProduct
 } = require("../controllers/productController");
 
 // Get all products (Public)
@@ -21,5 +22,8 @@ router.get("/:id", getProductById);
 
 // Add a new product (Admin only)
 router.post("/", protect, admin, addProduct);
+
+// Delete a product (Admin only)
+router.delete("/:id", protect, admin, deleteProduct);
 
 module.exports = router;
