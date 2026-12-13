@@ -33,6 +33,29 @@ const getDashboardStats = async (req, res) => {
     }
 };
 
+// Get all orders with customer and product details
+const getAllOrders = async (req, res) => {
+    try {
+        const orders = await Order.find()
+            .populate("userId", "name email")
+            .populate("products.productId", "name image")
+            .sort({ createdAt: -1 });
+
+        res.status(200).json({
+            count: orders.length,
+            orders
+        });
+
+    } catch (error) {
+        console.error("Get All Orders Error:", error.message);
+
+        res.status(500).json({
+            message: "Failed to retrieve orders."
+        });
+    }
+};
+
 module.exports = {
-    getDashboardStats
+    getDashboardStats,
+    getAllOrders
 };
