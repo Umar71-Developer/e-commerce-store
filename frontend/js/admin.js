@@ -82,4 +82,15 @@ else {
     // STEP 3: Call the function
     loadDashboardStats();
 
+    // Logout: clear stored session and return to the homepage
+    document.getElementById("logout-btn").addEventListener("click", function () {
+
+        localStorage.removeItem("token");
+        localStorage.removeItem("user");
+
+        alert("You have logged out successfully!");
+
+        window.location.href = "index.html";
+    });
+
 }
